@@ -19,7 +19,7 @@ export function Pagination({
   return (
     <nav
       aria-label="Pagination"
-      className="flex items-center justify-between gap-2 text-muted-foreground text-sm"
+      className="flex items-center justify-between gap-2 text-body-md text-muted-foreground"
     >
       <span>
         {totalCount} {totalCount === 1 ? itemLabel.one : itemLabel.other}

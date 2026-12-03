@@ -43,7 +43,7 @@ export function CustomerTable({
             <TableRow key={customer.id}>
               <TableCell>
                 <div className="font-medium">{customer.name}</div>
-                <div className="text-muted-foreground text-xs">
+                <div className="text-body-sm text-muted-foreground">
                   {customer.email}
                 </div>
               </TableCell>

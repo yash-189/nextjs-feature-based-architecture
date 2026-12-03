@@ -16,6 +16,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/ui/primitives/table";
+import { Typography } from "@/ui/primitives/typography";
 import { useOrders } from "../hooks/useOrders";
 import { formatMoney } from "../utils/formatMoney";
 import { parsePage } from "../utils/parsePage";
@@ -25,10 +26,12 @@ export function OrdersScreen() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="font-semibold text-2xl tracking-tight">Orders</h1>
-        <p className="text-muted-foreground text-sm">
+        <Typography variant="headline-md" as="h1">
+          Orders
+        </Typography>
+        <Typography tone="muted">
           Recent orders across all customers.
-        </p>
+        </Typography>
       </div>
 
       <OrdersContent />

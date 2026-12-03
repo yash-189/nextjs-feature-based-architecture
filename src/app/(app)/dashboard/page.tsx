@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
+import { Typography } from "@/ui/primitives/typography";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
 export default function DashboardPage() {
-  return <h1 className="font-semibold text-2xl tracking-tight">Dashboard</h1>;
+  return (
+    <Typography variant="headline-md" as="h1">
+      Dashboard
+    </Typography>
+  );
 }
