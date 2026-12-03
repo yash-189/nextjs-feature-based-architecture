@@ -1,10 +1,10 @@
 "use client";
 
-import { PlusIcon } from "lucide-react";
 import { useState } from "react";
 import { EmptyState } from "@/ui/components/feedback/EmptyState";
 import { ErrorState } from "@/ui/components/feedback/ErrorState";
 import { Pagination } from "@/ui/components/navigation/Pagination";
+import { Icon } from "@/ui/icons";
 import { Button } from "@/ui/primitives/button";
 import { useCustomerFilters } from "../hooks/useCustomerFilters";
 import { useCustomers } from "../hooks/useCustomers";
@@ -38,7 +38,7 @@ export function CustomersScreen() {
           </p>
         </div>
         <Button onClick={() => setForm({ open: true })}>
-          <PlusIcon />
+          <Icon name="add" />
           Add customer
         </Button>
       </div>

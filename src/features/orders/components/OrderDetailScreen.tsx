@@ -1,10 +1,10 @@
 "use client";
 
-import { ArrowLeftIcon } from "lucide-react";
 import Link from "next/link";
 import { Routes } from "@/lib/routes";
 import { formatDate } from "@/shared/utils/formatDate";
 import { ErrorState } from "@/ui/components/feedback/ErrorState";
+import { Icon } from "@/ui/icons";
 import {
   Select,
   SelectContent,
@@ -47,7 +47,7 @@ export function OrderDetailScreen({ id }: { id: string }) {
         href={Routes.orders}
         className="flex w-fit items-center gap-1 text-muted-foreground text-sm hover:text-foreground"
       >
-        <ArrowLeftIcon className="size-4" />
+        <Icon name="back" />
         All orders
       </Link>
 

@@ -1,4 +1,4 @@
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import { Icon } from "@/ui/icons";
 import { Button } from "@/ui/primitives/button";
 
 interface PaginationProps {
@@ -35,7 +35,7 @@ export function Pagination({
           disabled={page <= 1}
           onClick={() => onPageChange(page - 1)}
         >
-          <ChevronLeftIcon />
+          <Icon name="previous" />
         </Button>
         <Button
           variant="outline"
@@ -44,7 +44,7 @@ export function Pagination({
           disabled={page >= totalPages}
           onClick={() => onPageChange(page + 1)}
         >
-          <ChevronRightIcon />
+          <Icon name="next" />
         </Button>
       </div>
     </nav>
