@@ -102,7 +102,9 @@ No hardcoded paths, env reads or colors anywhere else.
   only where the element can't be Typography, like a link or a button.
 - Icons go through `<Icon name>` from `@/ui/icons`. Add a name for what the
   icon means there (`delete`, not `trash`). Biome rejects icon library
-  imports anywhere else; after `shadcn add`, swap the new file's icons too.
+  imports anywhere else. shadcn can't generate Iconsax, so `components.json`
+  stays on lucide: after `shadcn add`, swap the new file's icons to `<Icon>`
+  (lint lists them) and `npm rm lucide-react` if it was reinstalled.
 - An icon-only button needs an `aria-label`; icons themselves are hidden
   from screen readers.
 - Touch targets are at least 44px. Inputs use `text-field` (16px) so iOS
