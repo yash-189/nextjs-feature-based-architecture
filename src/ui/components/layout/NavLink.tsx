@@ -18,7 +18,7 @@ export function NavLink({
       href={href}
       aria-current={isActive ? "page" : undefined}
       className={cn(
-        "rounded-md px-2.5 py-1.5 text-muted-foreground text-sm transition-colors hover:text-foreground",
+        "rounded-md px-2.5 py-1.5 text-body-md text-muted-foreground transition-colors hover:text-foreground",
         isActive && "bg-muted font-medium text-foreground",
         className,
       )}

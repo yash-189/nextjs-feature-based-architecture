@@ -22,6 +22,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/ui/primitives/select";
+import { Typography } from "@/ui/primitives/typography";
 import { useCreateCustomer } from "../hooks/useCreateCustomer";
 import { useUpdateCustomer } from "../hooks/useUpdateCustomer";
 import { type CustomerFormValues, customerFormSchema } from "../schemas";
@@ -194,9 +195,9 @@ function Field({
       <Label htmlFor={id}>{label}</Label>
       {children}
       {error && (
-        <p role="alert" className="text-destructive text-sm">
+        <Typography role="alert" tone="danger">
           {error}
-        </p>
+        </Typography>
       )}
     </div>
   );

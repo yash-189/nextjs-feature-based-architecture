@@ -1,8 +1,8 @@
 "use client";
 
-import { SearchIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useDebouncedValue } from "@/shared/hooks/useDebouncedValue";
+import { Icon } from "@/ui/icons";
 import { Input } from "@/ui/primitives/input";
 import {
   Select,
@@ -37,7 +37,10 @@ export function CustomerToolbar({ filters, onChange }: CustomerToolbarProps) {
   return (
     <div className="flex flex-col gap-2 sm:flex-row">
       <div className="relative flex-1">
-        <SearchIcon className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+        <Icon
+          name="search"
+          className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-muted-foreground"
+        />
         <Input
           type="search"
           value={search}

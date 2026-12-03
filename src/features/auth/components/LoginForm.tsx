@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { Button } from "@/ui/primitives/button";
 import { Input } from "@/ui/primitives/input";
 import { Label } from "@/ui/primitives/label";
+import { Typography } from "@/ui/primitives/typography";
 import { type LoginState, login } from "../actions";
 
 export function LoginForm() {
@@ -37,9 +38,9 @@ export function LoginForm() {
         />
       </div>
       {state.error && (
-        <p role="alert" className="text-destructive text-sm">
+        <Typography role="alert" tone="danger">
           {state.error}
-        </p>
+        </Typography>
       )}
       <Button type="submit" disabled={isPending}>
         {isPending ? "Signing in…" : "Sign in"}

@@ -1,11 +1,12 @@
 "use client";
 
-import { PlusIcon } from "lucide-react";
 import { useState } from "react";
 import { EmptyState } from "@/ui/components/feedback/EmptyState";
 import { ErrorState } from "@/ui/components/feedback/ErrorState";
 import { Pagination } from "@/ui/components/navigation/Pagination";
+import { Icon } from "@/ui/icons";
 import { Button } from "@/ui/primitives/button";
+import { Typography } from "@/ui/primitives/typography";
 import { useCustomerFilters } from "../hooks/useCustomerFilters";
 import { useCustomers } from "../hooks/useCustomers";
 import type { Customer, CustomerFilters } from "../types";
@@ -32,13 +33,15 @@ export function CustomersScreen() {
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h1 className="font-semibold text-2xl tracking-tight">Customers</h1>
-          <p className="text-muted-foreground text-sm">
+          <Typography variant="headline-md" as="h1">
+            Customers
+          </Typography>
+          <Typography tone="muted">
             Everyone you sell to, in one place.
-          </p>
+          </Typography>
         </div>
         <Button onClick={() => setForm({ open: true })}>
-          <PlusIcon />
+          <Icon name="add" />
           Add customer
         </Button>
       </div>

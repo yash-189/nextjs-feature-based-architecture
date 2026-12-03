@@ -34,7 +34,9 @@
               }
             ],
             "paths": {
-              "sonner": "Import toast from @/lib/toast so the library stays swappable."
+              "sonner": "Import toast from @/lib/toast so the library stays swappable.",
+              "iconsax-reactjs": "Use <Icon name> from @/ui/icons so the icon set stays swappable.",
+              "lucide-react": "Use <Icon name> from @/ui/icons so the icon set stays swappable."
             }
           }
         },
@@ -85,7 +87,9 @@
                   }
                 ],
                 "paths": {
-                  "sonner": "Import toast from @/lib/toast so the library stays swappable."
+                  "sonner": "Import toast from @/lib/toast so the library stays swappable.",
+                  "iconsax-reactjs": "Use <Icon name> from @/ui/icons so the icon set stays swappable.",
+                  "lucide-react": "Use <Icon name> from @/ui/icons so the icon set stays swappable."
                 }
               }
             }
@@ -113,7 +117,9 @@
                   }
                 ],
                 "paths": {
-                  "sonner": "Import toast from @/lib/toast so the library stays swappable."
+                  "sonner": "Import toast from @/lib/toast so the library stays swappable.",
+                  "iconsax-reactjs": "Use <Icon name> from @/ui/icons so the icon set stays swappable.",
+                  "lucide-react": "Use <Icon name> from @/ui/icons so the icon set stays swappable."
                 }
               }
             }
@@ -141,7 +147,11 @@
       }
     },
     {
-      "includes": ["src/lib/toast.ts", "src/ui/primitives/sonner.tsx"],
+      "includes": [
+        "src/lib/toast.ts",
+        "src/ui/primitives/sonner.tsx",
+        "src/ui/icons.tsx"
+      ],
       "linter": {
         "rules": {
           "style": {

@@ -1,10 +1,10 @@
 "use client";
 
-import { ArrowLeftIcon } from "lucide-react";
 import Link from "next/link";
 import { Routes } from "@/lib/routes";
 import { formatDate } from "@/shared/utils/formatDate";
 import { ErrorState } from "@/ui/components/feedback/ErrorState";
+import { Icon } from "@/ui/icons";
 import {
   Select,
   SelectContent,
@@ -13,6 +13,7 @@ import {
   SelectValue,
 } from "@/ui/primitives/select";
 import { Skeleton } from "@/ui/primitives/skeleton";
+import { Typography } from "@/ui/primitives/typography";
 import { ORDER_STATUSES } from "../constants";
 import { useOrder } from "../hooks/useOrder";
 import { useOrderPayments } from "../hooks/useOrderPayments";
@@ -45,22 +46,26 @@ export function OrderDetailScreen({ id }: { id: string }) {
     <div className="flex flex-col gap-6">
       <Link
         href={Routes.orders}
-        className="flex w-fit items-center gap-1 text-muted-foreground text-sm hover:text-foreground"
+        className="flex w-fit items-center gap-1 text-body-md text-muted-foreground hover:text-foreground"
       >
-        <ArrowLeftIcon className="size-4" />
+        <Icon name="back" />
         All orders
       </Link>
 
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="flex items-center gap-2 font-semibold text-2xl tracking-tight">
+          <Typography
+            variant="headline-md"
+            as="h1"
+            className="flex items-center gap-2"
+          >
             Order {data.number}
             <OrderStatusBadge status={data.status} />
-          </h1>
-          <p className="text-muted-foreground text-sm">
+          </Typography>
+          <Typography tone="muted">
             {data.customer.name} · {formatDate(data.createdAt)} ·{" "}
             {formatMoney(data.total)}
-          </p>
+          </Typography>
         </div>
         <Select
           items={STATUS_ITEMS}
@@ -81,7 +86,9 @@ export function OrderDetailScreen({ id }: { id: string }) {
       </div>
 
       <section className="flex flex-col gap-2">
-        <h2 className="font-medium">Payments</h2>
+        <Typography variant="title-md" as="h2">
+          Payments
+        </Typography>
         <OrderPayments orderId={id} />
       </section>
     </div>
@@ -101,13 +108,13 @@ function OrderPayments({ orderId }: { orderId: string }) {
     );
   }
   if (payments.data.length === 0) {
-    return <p className="text-muted-foreground text-sm">No payments yet.</p>;
+    return <Typography tone="muted">No payments yet.</Typography>;
   }
 
   return (
     <ul className="divide-y rounded-lg border">
       {payments.data.map((payment) => (
-        <li key={payment.id} className="flex justify-between p-3 text-sm">
+        <li key={payment.id} className="flex justify-between p-3 text-body-md">
           <span>
             {payment.method === "card" ? "Card" : "Bank transfer"} ·{" "}
             {formatDate(payment.createdAt)}

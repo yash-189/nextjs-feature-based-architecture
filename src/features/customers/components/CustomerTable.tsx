@@ -1,5 +1,5 @@
-import { PencilIcon, Trash2Icon } from "lucide-react";
 import { formatDate } from "@/shared/utils/formatDate";
+import { Icon } from "@/ui/icons";
 import { Button } from "@/ui/primitives/button";
 import { Skeleton } from "@/ui/primitives/skeleton";
 import {
@@ -43,7 +43,7 @@ export function CustomerTable({
             <TableRow key={customer.id}>
               <TableCell>
                 <div className="font-medium">{customer.name}</div>
-                <div className="text-muted-foreground text-xs">
+                <div className="text-body-sm text-muted-foreground">
                   {customer.email}
                 </div>
               </TableCell>
@@ -64,7 +64,7 @@ export function CustomerTable({
                     aria-label={`Edit ${customer.name}`}
                     onClick={() => onEdit(customer)}
                   >
-                    <PencilIcon />
+                    <Icon name="edit" />
                   </Button>
                   <Button
                     variant="ghost"
@@ -72,7 +72,7 @@ export function CustomerTable({
                     aria-label={`Delete ${customer.name}`}
                     onClick={() => onDelete(customer)}
                   >
-                    <Trash2Icon />
+                    <Icon name="delete" />
                   </Button>
                 </div>
               </TableCell>

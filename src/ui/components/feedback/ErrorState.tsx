@@ -1,4 +1,5 @@
 import { Button } from "@/ui/primitives/button";
+import { Typography } from "@/ui/primitives/typography";
 
 interface ErrorStateProps {
   title: string;
@@ -12,10 +13,8 @@ export function ErrorState({ title, description, onRetry }: ErrorStateProps) {
       role="alert"
       className="flex flex-col items-center gap-2 rounded-lg border border-destructive/30 p-8 text-center"
     >
-      <p className="font-medium">{title}</p>
-      {description && (
-        <p className="text-muted-foreground text-sm">{description}</p>
-      )}
+      <Typography variant="title-md">{title}</Typography>
+      {description && <Typography tone="muted">{description}</Typography>}
       {onRetry && (
         <Button variant="outline" size="sm" onClick={onRetry}>
           Try again

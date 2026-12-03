@@ -1,15 +1,20 @@
 import Link from "next/link";
 import { Routes } from "@/lib/routes";
 import { buttonVariants } from "@/ui/primitives/button";
+import { Typography } from "@/ui/primitives/typography";
 
 export default function NotFound() {
   return (
     <main className="mx-auto flex max-w-md flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
-      <p className="font-medium text-muted-foreground text-sm">404</p>
-      <h1 className="font-semibold text-2xl tracking-tight">Page not found</h1>
-      <p className="text-muted-foreground">
+      <Typography variant="label-lg" tone="muted">
+        404
+      </Typography>
+      <Typography variant="headline-md" as="h1">
+        Page not found
+      </Typography>
+      <Typography tone="muted">
         The page you're looking for doesn't exist or has moved.
-      </p>
+      </Typography>
       <Link href={Routes.home} className={buttonVariants()}>
         Go home
       </Link>
