@@ -82,9 +82,32 @@ when the server restarts. Tests reuse the same handlers with `setupServer`.
 | Env variables | `lib/env.ts` (nothing else reads `process.env`) |
 | Toasts | `lib/toast.ts` |
 | App name | `lib/site.ts` |
-| Colors and type | `theme/` |
+| Colors and type scale | `theme/globals.css` |
+| Icons | `ui/icons.tsx` |
 
 No hardcoded paths, env reads or colors anywhere else.
+
+## Design system
+
+- Colors and the type scale are tokens in `theme/globals.css` (Tailwind v4,
+  no config file). Components use the classes they make, never raw values:
+  no hex colors and no arbitrary values like `text-[22px]` or `w-[37px]`.
+  `ui/primitives/` is generated shadcn code and is exempt.
+- Type scale names follow Material 3, `[category]-[size]`: `display-md`,
+  `headline-md|sm`, `title-md|sm`, `body-lg|md|sm`, `label-lg|sm`, `field`.
+  A new size goes in `globals.css` and in the list in `lib/utils.ts`, or
+  `cn` drops it.
+- Text goes through `<Typography variant tone as>`. Display and headline
+  variants must set `as="h1"`–`"h4"`. Use a scale class (`text-body-md`)
+  only where the element can't be Typography, like a link or a button.
+- Icons go through `<Icon name>` from `@/ui/icons`. Add a name for what the
+  icon means there (`delete`, not `trash`). Biome rejects icon library
+  imports anywhere else; after `shadcn add`, swap the new file's icons too.
+- An icon-only button needs an `aria-label`; icons themselves are hidden
+  from screen readers.
+- Touch targets are at least 44px. Inputs use `text-field` (16px) so iOS
+  doesn't zoom.
+- Motion respects `prefers-reduced-motion`.
 
 ## Data and auth
 

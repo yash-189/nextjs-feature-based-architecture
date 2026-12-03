@@ -135,6 +135,14 @@ decision.
 
 A component moves here only when a second feature needs it.
 
+**Design system** (`src/theme`, `src/ui`)
+
+- A Material 3 style type scale as Tailwind tokens (`text-title-md`,
+  `text-body-sm`, ...) and a `Typography` component over it
+- `Icon` wrapper over Iconsax with meaning-based names; Biome blocks icon
+  library imports anywhere else
+- Colors as tokens only; no hex or arbitrary values outside shadcn primitives
+
 **Data patterns** (see `customers` and `orders`)
 
 - Server prefetch + `HydrationBoundary`, same `queryOptions` on the client
